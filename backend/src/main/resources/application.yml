@@ -1,16 +1,18 @@
-
 server:
   port: 8080
+  servlet:
+    session:
+      cookie:
+        http-only: true
+        same-site: lax
 
 spring:
   application:
     name: academic-erp-employee-salary
-
   datasource:
     url: ${DB_URL:jdbc:mysql://localhost:3306/academic_erp_salary?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
     username: ${DB_USERNAME:erp_app}
-    password: ${DB_PASSWORD:ErpApp@2026}
-
+    password: ${DB_PASSWORD:}
   jpa:
     hibernate:
       ddl-auto: validate
@@ -18,11 +20,9 @@ spring:
     properties:
       hibernate:
         format_sql: true
-
   sql:
     init:
       mode: never
-
   security:
     oauth2:
       client:
@@ -36,6 +36,7 @@ spring:
               - email
 
 app:
+  frontend-url: ${APP_FRONTEND_URL:http://localhost:5173}
   security:
     admin-emails: ${ADMIN_EMAILS:}
   name: Academic ERP – Employee Salary Portal
