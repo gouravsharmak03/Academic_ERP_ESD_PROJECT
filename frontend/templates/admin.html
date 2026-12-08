@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin Dashboard | Academic ERP</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-mark small">A</span>
+            <span>
+                Academic ERP
+                <small>ADMIN PORTAL</small>
+            </span>
+        </div>
+
+        <form th:action="@{/logout}" method="post">
+            <button class="logout" type="submit">Sign out</button>
+        </form>
+    </header>
+
+    <main class="container">
+
+        <p class="eyebrow">ACADEMIC ERP · ADMINISTRATION</p>
+
+        <h1>Welcome, Administrator!</h1>
+
+        <p class="muted">
+            You have successfully signed in to the Academic ERP portal.
+        </p>
+
+        <section class="table-card admin-card">
+
+            <p class="eyebrow">MODULE OVERVIEW</p>
+
+            <h2>Employee Salary History</h2>
+
+            <p class="muted">
+                The Employee Salary History module enables registered
+                employees to securely access their current salary details,
+                view previous salary records, and download monthly
+                salary slips.
+            </p>
+
+            <h3>Module Capabilities</h3>
+
+            <ul>
+                <li>View current salary details</li>
+                <li>Access monthly salary disbursement history</li>
+                <li>Download salary slips for individual months</li>
+                <li>Secure employee-specific salary access</li>
+            </ul>
+
+        </section>
+
+        <section class="table-card admin-card">
+
+            <p class="eyebrow">AUTHENTICATION STATUS</p>
+
+            <h2>Administrator Access Verified</h2>
+
+            <p class="muted">
+                You are signed in with administrator privileges
+                through Google OAuth authentication.
+            </p>
+
+            <p>
+                <span class="pill">ROLE_ADMIN</span>
+                <span class="pill">Google OAuth</span>
+                <span class="pill">Authenticated</span>
+            </p>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
